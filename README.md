@@ -18,7 +18,8 @@ The source helpers can also be imported directly from the repository root, for e
 
 | Model / features | Validation F1 | Validation log-loss | Test F1 | Test log-loss |
 |---|---:|---:|---:|---:|
-| Majority-class baseline | Pending run | Pending run | Pending run | Pending run |
+| Baseline model with bow + no preprocess | 0.66 | Pending run | Pending run | Pending run |
+| Bow + basic features+ no preprocess|0.71| — | 0.71 | — |
 | Word TF-IDF + logistic regression | Pending run | Pending run | Pending run | Pending run |
 | TF-IDF + lexical pair features | Pending run | Pending run | Pending run | Pending run |
 | TF-IDF + lexical + syntactic features | Pending run | Pending run | Pending run | Pending run |

@@ -12,15 +12,28 @@ The split is created by `src/split.py` and uses a fixed random seed. It does not
 
 Begin with a majority-class baseline to establish the value of the task distribution. Compare it with a word TF-IDF logistic-regression model, then add pairwise lexical features and IDF-weighted overlap. A final feature comparison may add POS/syntactic signals from `src/features.py`. Keep preprocessing and model-selection decisions inside the training/validation workflow; do not use test results to tune them.
 
+The baseline notebook applies scikit-learn's default `CountVectorizer` to question text, builds a pair representation by horizontally concatenating the two questions' sparse bag-of-words vectors, and fits:
+
+- Logistic regression with `solver="liblinear"` and `max_iter=10000`.
+- `LinearSVC` with `max_iter=10000`.
+
 Report F1 at the selected decision threshold and log-loss from the predicted probabilities. F1 summarizes the precision/recall trade-off for a particular threshold, while log-loss penalizes confident incorrect predictions. The calibration plot groups predictions into probability bins and compares each bin's mean predicted probability with its observed duplicate rate. Include the number of examples in each bin when interpreting the curve.
 
 ### Results
 
-Populate this table from notebook 02 after running the experiment. Keep settings and split seed fixed across rows.
+Populate this table . Keep settings and split seed fixed across rows.
+ for each model, we have implemented two algorithms: logistic regression and SVM(LinearSVC)
+ we would only be reporting the metrics for logistic regression because it performed 
+ better on this dataset across all the different models. 
+
+Since our dataset is imbalanced, to give the classes equal importance.  
+we have  noted the metrics as macro average of accuracy and F1 score for  validation and test.  
+ this would be a common  measure to evaluate performance across different builds and  versions of the model. 
 
 | Model / features | Validation F1 | Validation log-loss | Test F1 | Test log-loss |
 |---|---:|---:|---:|---:|
-| Majority-class baseline | — | — | — | — |
+| Baseline model with bow + no preprocess|0.66| — | — | — |
+| bow + basic features+ no preprocess|0.71| — | 0.71 | — |
 | Word TF-IDF + logistic regression | — | — | — | — |
 | TF-IDF + lexical pair features | — | — | — | — |
 | TF-IDF + lexical + syntactic features | — | — | — | — |

@@ -34,6 +34,7 @@ we have  noted the metrics as macro average of accuracy and F1 score for  valida
 |---|---:|---:|---:|---:|
 | Baseline model with bow + no preprocess|0.66| — | — | — |
 | bow + basic features+ no preprocess|0.71| — | 0.71 | — |
+| preprocess+bow+basic+adv features                                   | 0.74   |   | 0.73     |   |
 | Word TF-IDF + logistic regression | — | — | — | — |
 | TF-IDF + lexical pair features | — | — | — | — |
 | TF-IDF + lexical + syntactic features | — | — | — | — |
